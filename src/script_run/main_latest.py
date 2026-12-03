@@ -852,60 +852,19 @@ def extract_error(response, response_data):
 
 def build_payload(client_id, staff_id):
     return {
+        "clientId": int(client_id),
         "productId": CS_PRODUCT_ID,
-        "nominalAnnualInterestRate": 0,
-        "withHoldTax": False,
-        "autoRenewalEnabled": False,
-        "interestCompoundingPeriodType": 7,
-        "interestPostingPeriodType": 7,
-        "interestCalculationType": 3,
-        "interestCalculationDaysInYearType": 365,
-        "preClosurePenalApplicable": False,
-        "minDepositTerm": 10,
-        "maxDepositTerm": 10,
-        "minDepositTermTypeId": 2,
-        "maxDepositTermTypeId": 3,
-        "isMandatoryDeposit": False,
-        "allowWithdrawal": False,
-        "adjustAdvanceTowardsFuturePayments": False,
-
-        "fieldOfficerId": int(staff_id),
-        "mandatoryRecommendedDepositAmount": "100",
-
-        "expectedFirstDepositOnDate": TODAY,
-        "submittedOnDate": TODAY,
-
-        "depositPeriod": "10",
-        "depositPeriodFrequencyId": 3,
-        "recurringFrequency": "10",
-        "recurringFrequencyType": 3,
-
         "locale": "en",
         "dateFormat": "dd MMMM yyyy",
-        "monthDayFormat": "dd MMM",
-
-        "charges": [],
-        "clientId": int(client_id),
-
-        "charts": [
-            {
-                "fromDate": TODAY,
-                "dateFormat": "dd MMMM yyyy",
-                "locale": "en",
-                "chartSlabs": [
-                    {
-                        "fromPeriod": 1,
-                        "annualInterestRate": 12,
-                        "locale": "en",
-                        "incentives": [],
-                        "periodType": 2,
-                    }
-                ],
-                "isActiveChart": "true",
-            }
-        ],
-
+        "submittedOnDate": TODAY,
+        "depositPeriod": 10,
+        "depositPeriodFrequencyId": 3,
+        "depositAmount": 100,
         "isCalendarInherited": False,
+        "recurringFrequency": 10,
+        "recurringFrequencyType": 3,
+        "mandatoryRecommendedDepositAmount": 100,
+        "fieldOfficerId": int(staff_id),
     }
 
 # =========================================================
